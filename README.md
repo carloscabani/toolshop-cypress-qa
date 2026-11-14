@@ -6,17 +6,20 @@
 
 Toolshop QA is a collaborative Quality Assurance project focused on evaluating the functionality, reliability, and usability of the [Practice Software Testing – Toolshop](https://with-bugs.practicesoftwaretesting.com/) application.
 
-The project combines manual testing, exploratory testing, end-to-end test automation with Cypress, API testing, and structured defect reporting. The team designs and executes test scenarios, automates selected workflows, investigates unexpected behavior, and documents test results and supporting evidence.
+The project combines manual testing, exploratory testing, end-to-end test automation with Cypress, API testing, and structured defect reporting.
+
+The team designs and executes test scenarios, automates selected workflows, investigates unexpected application behavior, identifies software defects, and documents test results with supporting evidence.
 
 ## 2. Project Objectives
 
 - Design and execute manual test cases.
 - Automate selected end-to-end workflows using Cypress.
 - Validate application behavior through positive, negative, and boundary testing.
+- Apply Equivalence Partitioning and Boundary Value Analysis.
 - Perform API testing and validate HTTP responses and response data.
 - Conduct exploratory testing to investigate unexpected application behavior.
 - Identify, document, and report reproducible software defects.
-- Maintain reusable Cypress commands and test data fixtures.
+- Develop reusable Cypress commands and test data fixtures.
 - Collect execution evidence and maintain traceability between tests and defects.
 - Coordinate project activities and documentation using GitHub, Trello, and Google Sheets.
 
@@ -25,7 +28,8 @@ The project combines manual testing, exploratory testing, end-to-end test automa
 | Technology / Tool | Purpose |
 |---|---|
 | JavaScript | Test scripting |
-| Node.js and npm | JavaScript runtime and package management |
+| Node.js | JavaScript runtime |
+| npm | Package management |
 | Cypress 16.2.1 | End-to-end test automation |
 | Git | Version control |
 | GitHub | Source code management and collaboration |
@@ -38,7 +42,15 @@ The project combines manual testing, exploratory testing, end-to-end test automa
 **Application:** Practice Software Testing – Toolshop  
 **URL:** https://with-bugs.practicesoftwaretesting.com/
 
-The application provides an online shopping environment used to test customer registration, authentication, product browsing, shopping cart behavior, checkout, contact functionality, and API operations.
+The application provides an online shopping environment used to test:
+
+- Customer registration.
+- User authentication.
+- Product browsing and search.
+- Shopping cart functionality.
+- Checkout and payment.
+- Contact form functionality.
+- API operations.
 
 ## 5. Team and Responsibilities
 
@@ -49,7 +61,8 @@ This project is developed collaboratively by two contributors.
 **Email:** [carlos2002.cabanilla@gmail.com](mailto:carlos2002.cabanilla@gmail.com)  
 **Role:** Integrante A
 
-Responsibilities:
+**Responsibilities:**
+
 - 3.1 – Successful Purchase.
 - 3.2 – Registration Validations.
 - 3.7 – API Testing.
@@ -63,17 +76,19 @@ Responsibilities:
 **Email:** [mel.campero.medina@gmail.com](mailto:mel.campero.medina@gmail.com)  
 **Role:** Integrante B
 
-Responsibilities:
+**Responsibilities:**
+
 - 3.3 – Contact Form.
 - 3.4 – Login with Invalid Credentials.
 - 3.5 – Product Search.
 - 3.6 – Remove Product from Cart.
-- Reusable Cypress add-to-cart command, where applicable, and contact form test data fixture.
+- Reusable Cypress add-to-cart command and contact form test data fixture.
 - Bug reporting and evidence collection for assigned testing areas.
 
 ### Shared Responsibilities
 
 Both contributors participate in:
+
 - Test case matrix creation and review.
 - Exploratory testing.
 - Evidence collection.
@@ -94,14 +109,18 @@ The project covers seven main testing workflows:
 | 3.6 | Remove Product from Cart | Melani – Integrante B |
 | 3.7 | API Testing | Carlos – Integrante A |
 
-Testing techniques applied include:
-- Positive Testing
-- Negative Testing
-- Edge and Boundary Value Analysis
-- Equivalence Partitioning
-- Exploratory Testing
-- End-to-End Testing
-- API Testing
+### Testing Techniques
+
+The following testing techniques are applied throughout the project:
+
+- Positive Testing.
+- Negative Testing.
+- Boundary Value Analysis.
+- Equivalence Partitioning.
+- Exploratory Testing.
+- End-to-End Testing.
+- API Testing.
+- Regression and functional testing, where applicable.
 
 ## 7. Automated Testing
 
@@ -110,14 +129,24 @@ Cypress is used to automate selected application workflows.
 ### Implemented Test Specifications
 
 **Integrante A – Carlos**
+
 - `purchase.cy.js`: Automates the successful purchase workflow, including product selection, shopping cart, login, billing information, payment, and order confirmation.
 - `registration.cy.js`: Validates registration form behavior when submitting an empty form.
 - `api.cy.js`: Tests product retrieval and user authentication through API requests.
 
-**Integrante B – Melani**
-- `contact.cy.js`: Tests contact form validation when submitting an empty form.
+### API Test Coverage
 
-The repository also includes reusable Cypress support components:
+The API automation includes:
+
+| Method | Endpoint | Validation |
+|---|---|---|
+| GET | `/products` | HTTP 200, response object, non-empty products array |
+| POST | `/users/login` | HTTP 200 and access token returned |
+
+### Reusable Cypress Components
+
+The repository includes reusable support components:
+
 - Custom login command: `cy.login(email, password)`.
 - User fixture: `users.json`.
 - Cypress support configuration: `e2e.js`.
@@ -129,8 +158,10 @@ Test specifications developed on team branches are integrated through the reposi
 
 Manual test cases and execution results are maintained in a shared Google Sheets matrix.
 
-The matrix records:
-- Test Case ID, assigned contributor, flow, and test scenario.
+The matrix includes:
+
+- Test Case ID and assigned contributor.
+- Testing flow and scenario description.
 - Test type and preconditions.
 - Test steps.
 - Expected and actual results.
@@ -141,14 +172,17 @@ Execution statuses include PASS and FAIL, with pending work tracked separately w
 
 ## 9. Exploratory Testing
 
-Exploratory testing is documented in the Trello board under the **Exploratory Testing Sessions** list.
+Exploratory testing sessions are documented in Trello under the **Exploratory Testing Sessions** list.
 
-Session records describe the objective, exploration charter, areas investigated, activities, findings, related test cases or bug reports, and evidence references.
+Each session records its objective, exploration charter, areas investigated, activities, findings, related test cases or bug reports, and evidence references.
 
-The exploratory sessions assigned to Carlos cover:
-- Billing Address input validation.
-- Registration form input behavior.
-- Checkout payment flow.
+The exploratory sessions documented by Carlos (Integrante A) include:
+
+| Session ID | Exploratory Testing Area |
+|---|---|
+| ET-001 | Billing Address Input Validation Exploration |
+| ET-002 | Registration Form Input Behavior Exploration |
+| ET-003 | Checkout Payment Flow Exploration |
 
 Exploratory testing records are maintained in Trello. Supporting screenshots and screen recordings are linked to the relevant Trello cards to avoid unnecessary duplication.
 
@@ -157,6 +191,7 @@ Exploratory testing records are maintained in Trello. Supporting screenshots and
 Defects identified during manual, automated, and exploratory testing are documented in Trello.
 
 Bug reports include, where applicable:
+
 - Bug ID and title.
 - Affected module.
 - Description and preconditions.
@@ -164,8 +199,9 @@ Bug reports include, where applicable:
 - Expected result.
 - Actual result.
 - Supporting screenshots or screen recordings.
+- Related test case references.
 
-The team uses evidence to support reproducibility and traceability between test execution and reported defects.
+The team uses evidence to support reproducibility and maintain traceability between test execution and reported defects.
 
 ## 11. Project Structure
 
@@ -176,8 +212,7 @@ toolshop-cypress-qa/
 │   ├── e2e/
 │   │   ├── purchase.cy.js
 │   │   ├── registration.cy.js
-│   │   ├── api.cy.js
-│   │   └── contact.cy.js
+│   │   └── api.cy.js
 │   │
 │   ├── fixtures/
 │   │   └── users.json
@@ -193,7 +228,7 @@ toolshop-cypress-qa/
 └── README.md
 ```
 
-The structure reflects the project files developed by the team. The files available in a given branch depend on the changes integrated into that branch.
+The structure represents the files currently available in the main branch. Additional test specifications developed on team branches may be integrated as the project progresses.
 
 ## 12. Installation and Execution
 
